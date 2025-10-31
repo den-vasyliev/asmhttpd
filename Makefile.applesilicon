@@ -1,0 +1,13 @@
+# Cross-compilation Makefile for x86-64 on Apple Silicon
+CC = x86_64-linux-gnu-gcc
+LD = x86_64-linux-gnu-ld
+NASM = nasm
+NASMFLAGS = -f elf64 -O0
+LDFLAGS = -m elf_x86_64
+
+asmhttpd:
+	$(NASM) $(NASMFLAGS) -o ./asmhttpd.o src/master.asm
+	$(LD) $(LDFLAGS) asmhttpd.o -o asmhttpd
+
+clean:
+	rm -rf asmhttpd.o asmhttpd
